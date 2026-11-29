@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip Calculator · حاسبة الإكرامية</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="card">
+  <header class="head">
+    <h1><span class="en">Tip Calculator</span><span class="ar" lang="ar">حاسبة الإكرامية</span></h1>
+    <button id="lang" class="lang-btn" type="button">العربية</button>
+  </header>
+
+  <form id="calc" novalidate>
+    <label class="field">
+      <span class="lbl"><span class="en">Bill amount</span><span class="ar" lang="ar">قيمة الفاتورة</span></span>
+      <input id="bill" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" required>
+    </label>
+
+    <div class="field">
+      <span class="lbl"><span class="en">Tip</span><span class="ar" lang="ar">نسبة الإكرامية</span></span>
+      <div class="tip-row">
+        <button type="button" class="chip" data-tip="10">10%</button>
+        <button type="button" class="chip active" data-tip="15">15%</button>
+        <button type="button" class="chip" data-tip="18">18%</button>
+        <button type="button" class="chip" data-tip="20">20%</button>
+      </div>
+      <div class="custom">
+        <input id="tip" type="range" min="0" max="50" step="1" value="15" aria-label="Tip percentage">
+        <output id="tipOut">15%</output>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="lbl"><span class="en">Number of people</span><span class="ar" lang="ar">عدد الأشخاص</span></span>
+      <div class="stepper">
+        <button type="button" id="minus" aria-label="Decrease">−</button>
+        <input id="people" type="number" min="1" max="99" step="1" value="2" inputmode="numeric">
+        <button type="button" id="plus" aria-label="Increase">+</button>
+      </div>
+    </div>
+  </form>
+
+  <section class="result" aria-live="polite">
+    <div class="res-row"><span class="en">Tip amount</span><span class="ar" lang="ar">مبلغ الإكرامية</span><strong id="tipAmt">0.00</strong></div>
+    <div class="res-row"><span class="en">Total</span><span class="ar" lang="ar">الإجمالي</span><strong id="total">0.00</strong></div>
+    <div class="per">
+      <span class="en">Per person</span><span class="ar" lang="ar">لكل شخص</span>
+      <div id="perPerson" class="big">0.00</div>
+    </div>
+  </section>
+  <p class="note"><span class="en">Amounts are approximate; check your currency rounding.</span><span class="ar" lang="ar">المبالغ تقريبية.</span></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
